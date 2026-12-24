@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Секрет для Иришки 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:linear-gradient(135deg,#25051d,#650d43,#17051d);
+ color:white;font-family:Arial,sans-serif;
+ display:flex;justify-content:center;align-items:center;
+ padding:20px;overflow-x:hidden
+}
+.card{
+ width:100%;max-width:440px;text-align:center;
+ background:#ffffff12;border:1px solid #ff9bd455;
+ border-radius:25px;padding:30px 22px;
+ box-shadow:0 0 35px #ff3b9b33;
+ backdrop-filter:blur(8px)
+}
+h1{color:#ffb5d9}
+p{font-size:18px;line-height:1.6}
+button{
+ border:0;border-radius:30px;padding:14px 25px;
+ margin:8px;background:#ff5ca8;color:white;
+ font-size:16px;font-weight:bold;cursor:pointer
+}
+button:hover{background:#ff8ac1}
+.heart{position:fixed;bottom:-30px;animation:up 7s linear infinite;opacity:.7}
+@keyframes up{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+#progress{color:#ffc1df;font-size:14px}
+</style>
+</head>
+<body>
+<div class="card">
+ <div id="progress">Секрет для Иришки 💗</div>
+ <h1 id="title">Привет, Иришка! 💕</h1>
+ <p id="message">Для тебя приготовлен маленький сюрприз. Но сначала пройди несколько вопросов 😉</p>
+ <div id="answers">
+  <button onclick="next()">Начать 💗</button>
+ </div>
+</div>
+<script>
+const stages=[
+ {t:"Первый вопрос 💕",m:"Ты знаешь, что ты очень особенная?",a:["Конечно! 🥰","Не уверена 🤭"],n:"Для кого-то ты можешь быть просто человеком, а для кого-то — целым миром ❤️"},
+ {t:"Второй вопрос 🌸",m:"Что лучше всего украшает день?",a:["Улыбка 😊","Добрые слова 💗"],n:"А твоя улыбка точно способна сделать день светлее!"},
+ {t:"Третий вопрос ✨",m:"Любишь маленькие сюрпризы?",a:["Очень! 🎁","Обожаю! 💕"],n:"Тогда приготовься, впереди ещё кое-что интересное!"},
+ {t:"Четвёртый вопрос 💞",m:"Что важнее всего?",a:["Забота ❤️","Искренность 🫶"],n:"Самое ценное — когда рядом есть люди, которым ты дорога."},
+ {t:"Пятый вопрос 🌷",m:"Какой цвет напоминает тебе о счастье?",a:["Розовый 🌸","Красный ❤️"],n:"Пусть в твоей жизни будет побольше ярких и счастливых моментов!"},
+ {t:"Шестой вопрос 🥹",m:"Ты веришь в чудеса?",a:["Да! ✨","Иногда 🤭"],n:"Иногда самое приятное чудо — это внимание от близких."},
+ {t:"Седьмой вопрос 💗",m:"Что выберешь?",a:["Объятия 🫂","Подарок 🎁"],n:"И то и другое может подарить много радости!"},
+ {t:"Восьмой вопрос 🌹",m:"Готова узнать главный секрет?",a:["Да! 😍","Очень жду! 💕"],n:"Остался последний шаг..."},
+ {t:"Последний вопрос ❤️",m:"Ты готова к сюрпризу?",a:["Открывай! 💋","Конечно! 🥰"],n:"Тогда нажми на кнопку ниже!"}
+];
+let step=0;
+function next(){
+ if(step<stages.length){
+  const s=stages[step];
+  document.getElementById("title").textContent=s.t;
+  document.getElementById("message").textContent=s.m;
+  document.getElementById("progress").textContent="Шаг "+(step+1)+" из 9 💗";
+  document.getElementById("answers").innerHTML=
+   s.a.map(x=>'<button onclick="answer()">'+x+'</button>').join("");
+ }else{
+  finish();return;
+ }
+}
+function answer(){
+ const s=stages[step];
+ document.getElementById("message").textContent=s.n;
+ document.getElementById("answers").innerHTML='<button onclick="advance()">Дальше 💗</button>';
+}
+function advance(){step++;next()}
+function finish(){
+ document.getElementById("progress").textContent="Твой сюрприз 💖";
+ document.getElementById("title").textContent="Иришка, это для тебя! 🌹";
+ document.getElementById("message").innerHTML="Ты замечательная! Пусть каждый день приносит тебе радость, улыбки и много счастливых моментов. Ты заслуживаешь самого доброго! ❤️<br><br><b>Обнимаю! 💗</b>";
+ document.getElementById("answers").innerHTML='<button onclick="location.reload()">Пройти ещё раз 🔄</button>';
+}
+for(let i=0;i<18;i++){
+ let h=document.createElement("div");h.className="heart";h.textContent="💗";
+ h.style.left=Math.random()*100+"%";
+ h.style.animationDelay=Math.random()*7+"s";
+ h.style.fontSize=(15+Math.random()*20)+"px";
+ document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
