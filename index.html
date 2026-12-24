@@ -1,1 +1,62 @@
 
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Секрет для Иришки 💗</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#25051d,#650d43,#17051d);color:white;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:20px}
+.card{width:100%;max-width:440px;text-align:center;background:#ffffff12;border:1px solid #ff9bd455;border-radius:25px;padding:30px 22px;box-shadow:0 0 35px #ff3b9b33}
+h1{color:#ffb5d9}p{font-size:18px;line-height:1.6}
+button{border:0;border-radius:30px;padding:14px 25px;margin:8px;background:#ff5ca8;color:white;font-size:16px;font-weight:bold}
+#progress{color:#ffc1df;font-size:14px}
+.heart{position:fixed;bottom:-30px;animation:up 7s linear infinite;opacity:.7}
+@keyframes up{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card">
+<div id="progress">Секрет для Иришки 💗</div>
+<h1 id="title">Привет, Иришка! 💕</h1>
+<p id="message">Для тебя приготовлен маленький сюрприз. Пройди девять вопросов 😉</p>
+<div id="answers"><button onclick="next()">Начать 💗</button></div>
+</div>
+<script>
+const stages=[
+["Первый вопрос 💕","Ты знаешь, что ты очень особенная?",["Конечно! 🥰","Не уверена 🤭"],"Для кого-то ты можешь быть целым миром ❤️"],
+["Второй вопрос 🌸","Что лучше всего украшает день?",["Улыбка 😊","Добрые слова 💗"],"Твоя улыбка делает день светлее!"],
+["Третий вопрос ✨","Любишь сюрпризы?",["Очень! 🎁","Обожаю! 💕"],"Тогда приготовься!"],
+["Четвёртый вопрос 💞","Что важнее всего?",["Забота ❤️","Искренность 🫶"],"Самое ценное — искреннее внимание."],
+["Пятый вопрос 🌷","Какой цвет напоминает о счастье?",["Розовый 🌸","Красный ❤️"],"Пусть в жизни будет много ярких моментов!"],
+["Шестой вопрос 🥹","Ты веришь в чудеса?",["Да! ✨","Иногда 🤭"],"Иногда чудо — это внимание близких."],
+["Седьмой вопрос 💗","Что выберешь?",["Объятия 🫂","Подарок 🎁"],"И то и другое дарит радость!"],
+["Восьмой вопрос 🌹","Готова узнать секрет?",["Да! 😍","Очень жду! 💕"],"Остался последний шаг!"],
+["Последний вопрос ❤️","Готова к сюрпризу?",["Открывай! 💋","Конечно! 🥰"],"Нажми на кнопку ниже!"]
+];
+let step=0;
+function next(){
+if(step>=stages.length){finish();return}
+let s=stages[step];
+document.getElementById("title").textContent=s[0];
+document.getElementById("message").textContent=s[1];
+document.getElementById("progress").textContent="Шаг "+(step+1)+" из 9 💗";
+document.getElementById("answers").innerHTML=s[2].map(x=>'<button onclick="answer()">'+x+'</button>').join("");
+}
+function answer(){
+document.getElementById("message").textContent=stages[step][3];
+document.getElementById("answers").innerHTML='<button onclick="advance()">Дальше 💗</button>';
+}
+function advance(){step++;next()}
+function finish(){
+document.getElementById("progress").textContent="Твой сюрприз 💖";
+document.getElementById("title").textContent="Иришка, это для тебя! 🌹";
+document.getElementById("message").innerHTML="Ты замечательная! Пусть каждый день приносит тебе радость, улыбки и счастливые моменты. Ты заслуживаешь самого доброго! ❤️<br><br><b>Обнимаю! 💗</b>";
+document.getElementById("answers").innerHTML='<button onclick="location.reload()">Пройти ещё раз 🔄</button>';
+}
+for(let i=0;i<18;i++){let h=document.createElement("div");h.className="heart";h.textContent="💗";h.style.left=Math.random()*100+"%";h.style.animationDelay=Math.random()*7+"s";document.body.appendChild(h)}
+</script>
+</body>
+</html>
